@@ -1,0 +1,25 @@
+{
+  "name": "autocomp",
+  "version": "1.0.0",
+  "description": "Lightweight, accessible, zero-dependency JavaScript autocomplete",
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "autocomplete",
+    "autocomp",
+    "javascript",
+    "combobox",
+    "suggestions",
+    "browser"
+  ],
+  "license": "MIT"
+}

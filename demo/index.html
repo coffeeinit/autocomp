@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Autocomp - JavaScript Autocomplete Demo</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 50px 20px;
+    font-family: system-ui, sans-serif;
+    background: #f5f7fb;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+    padding: 32px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px #0000000d;
+}
+
+h1 {
+    font-size: 26px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #2563eb;
+}
+
+.autocomp {
+    z-index: 9999;
+    background: white;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    box-shadow: 0 8px 20px #00000018;
+    font-size: 14px;
+}
+
+.autocomp-item {
+    padding: 11px 14px;
+    cursor: pointer;
+}
+
+.autocomp-item:hover,
+.autocomp-item.autocomp-sel {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.result {
+    margin-top: 25px;
+    padding: 15px;
+    background: #f1f5f9;
+    border-radius: 7px;
+}
+
+kbd {
+    background: #e2e8f0;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Autocomp</h1>
+
+    <p>Lightweight JavaScript autocomplete demonstration.</p>
+
+    <label for="search">Search products</label>
+
+    <input
+        id="search"
+        type="search"
+        placeholder="Type Apple, Samsung, Dell..."
+    >
+
+    <div class="result">
+        Selected:
+        <strong id="selected">None</strong>
+    </div>
+
+    <p>
+        <kbd>↑</kbd> <kbd>↓</kbd> Navigate
+        &nbsp;
+        <kbd>Enter</kbd> Select
+        &nbsp;
+        <kbd>Esc</kbd> Close
+    </p>
+
+</div>
+
+<script type="module">
+
+// Import directly from your GitHub repository.
+import autocomp from
+"https://cdn.jsdelivr.net/gh/YOUR_USERNAME/autocomp@main/src/autocomp.js";
+
+const products = [
+    "Apple iPhone 17",
+    "Apple MacBook Pro",
+    "Apple iPad Air",
+    "Samsung Galaxy S26",
+    "Samsung Galaxy Tab",
+    "Dell XPS Laptop",
+    "HP Pavilion Laptop",
+    "Lenovo ThinkPad",
+    "Sony Headphones",
+    "Logitech Keyboard",
+    "Logitech Mouse",
+    "Apple Watch",
+    "Samsung Smart TV",
+    "Canon Camera",
+    "Nikon Camera"
+];
+
+const search = document.querySelector("#search");
+const selected = document.querySelector("#selected");
+
+const instance = autocomp(search, {
+
+    debounce: 150,
+    minLength: 1,
+    maxResults: 10,
+    autoSelect: true,
+
+    async onQuery(value, { signal }) {
+
+        // Simulate API delay.
+        await new Promise((resolve, reject) => {
+
+            const timer = setTimeout(resolve, 200);
+
+            signal.addEventListener("abort", () => {
+                clearTimeout(timer);
+
+                const error = new Error("Request aborted");
+                error.name = "AbortError";
+
+                reject(error);
+            }, { once: true });
+
+        });
+
+        return products.filter(item =>
+            item.toLowerCase().includes(value.toLowerCase())
+        );
+    },
+
+    onRender(item) {
+        const div = document.createElement("div");
+        div.textContent = item;
+        return div;
+    },
+
+    onSelect(item) {
+        selected.textContent = item;
+        return item;
+    },
+
+    onError(error) {
+        console.error("Autocomp:", error);
+    }
+
+});
+
+</script>
+
+</body>
+</html>
